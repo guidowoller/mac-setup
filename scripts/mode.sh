@@ -116,6 +116,7 @@ freizeit|f|d)
     stop_app "Windows App"
     stop_app "LRZ Sync+Share"
     stop_app "Eclipse"
+    stop_app "ghostty"
 
     # start leisure apps
     start_app "WhatsApp" min
@@ -173,6 +174,7 @@ ich|i)
     stop_app "WhatsApp"
     stop_app "LRZ Sync+Share"
     stop_app "Eclipse"
+    stop_app "ghostty"
 
     # Claude Desktop: in jedem Mode, minimiert gestartet. Nur wenn sie noch nicht laeuft,
     # damit eine geoeffnete App beim Moduswechsel nicht minimiert wird.
