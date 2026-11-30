@@ -37,6 +37,7 @@ Sprache: Deutsch. Bei Unsicherheit klar sagen, nichts erfinden (keine Fakten, Qu
 - `dotfiles/favorites.zsh` + `scripts/fav-resolve.sh` + Favoriten-Verzeichnisse (`fav`/`f`); echte Liste in iCloud (`bootstrap/favorites.txt`), im Repo nur `config/favorites.example.txt`
 - `dotfiles/repos.zsh` (`repo`/`c`) Menü der geklonten Repos aus `~/git`, öffnet in VS Code ohne `cd`; `repocd`/`g` wechselt per `cd` in das Repo (gleiche Liste)
 - `dotfiles/remote.zsh` (`h <name>`) tmux-Session auf dem Jumphost (ssh-Host `uni`) anhängen/anlegen und dort `r <name>` starten; wird in Ghostty aus `.zshrc` geladen (nicht über `.zshrc.iterm`); `.zshrc` ist für Claude gesperrt (geschützter Pfad), Änderungen daran macht Guido selbst
+- `scripts/docs-push.sh` (`dpush`): lokale GitDoc-Commits eines Doku-Repos zu einem Commit zusammenfassen und pushen, Sicherungs-Branch `dpush-backup/*`, geführte Konfliktlösung; GitDoc selbst pusht nicht (`gitdoc.autoPush=off` in `vscode/workspace/mkdocs.settings.json`)
 - `scripts/repos-sync.sh` Repos aus iCloud-Liste (`bootstrap/repos.txt`, Vorlage `config/repos.example.txt`) nach `~/git` · `scripts/docs-serve.sh` MkDocs-Vorschau · `vscode/workspace/` Doku-Vorlage (GitDoc, Bild-Einfügen)
 - `scripts/ldap-restore.sh` LDAP-Verbindung (Directory Studio) nach Eclipse-Update wiederherstellen
 - Dotfiles in `dotfiles/` sind per Symlink verlinkt; `.zshrc.iterm` wird nur in iTerm geladen.

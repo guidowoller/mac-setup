@@ -284,10 +284,15 @@ Repos with type `mkdocs` get the template from `vscode/workspace/` as `.vscode/s
 and `.vscode/tasks.json` — **local only** (`.vscode/` is added to `.git/info/exclude`, the team
 repo stays untouched; a tracked `.vscode/settings.json` in the repo is never overwritten):
 
-- **Auto commit/push on save** via the GitDoc extension, only in these workspaces (never in the
-  user settings, otherwise it would commit in every project). Commit 5 s after saving, push
-  after 30 s, pull before pushing. Push mode is explicitly `push` — GitDoc's default is
-  `forcePush`, which would rewrite history on the shared GitLab repo.
+- **Auto commit on save, push by hand** via the GitDoc extension, only in these workspaces (never in
+  the user settings, otherwise it would commit in every project). Commit 5 s after saving;
+  `gitdoc.autoPush` and `autoPull` are `off`, so nothing reaches the shared GitLab repo until you run
+  `dpush`. Push mode stays explicitly `push` — GitDoc's default is `forcePush`.
+- **`dpush`** (`scripts/docs-push.sh`, run inside the repo): squashes all local commits that are not on
+  the server yet into ONE commit with your message, rebases it onto the server state and pushes once.
+  A backup branch `dpush-backup/<time>` is kept (last 5). Conflicts are resolved file by file (mine /
+  server / merge in VS Code / abort); `dpush --check` only shows what would be pushed, `dpush --abort`
+  cancels an unfinished rebase.
 - **Screenshots**: copy a screenshot to the clipboard and paste (Cmd+V) into a Markdown file in
   `docs/`; VS Code saves the image to `images/<page name>/` next to the page and inserts the link.
 - **Preview**: Cmd+Shift+B runs the task "MkDocs: Vorschau" (`docs-serve.sh`).

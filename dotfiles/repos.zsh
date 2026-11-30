@@ -187,3 +187,6 @@ _repocd() {
 (( $+functions[compdef] )) && compdef _repocd repocd g
 
 alias g=repocd
+
+# dpush: lokale Doku-Commits zu einem Commit zusammenfassen und pushen (scripts/docs-push.sh)
+alias dpush=docs-push.sh

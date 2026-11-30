@@ -122,7 +122,7 @@ fi
 
 if [ -d "$HOME/bin" ]; then
     ok "~/bin exists"
-    BIN_SCRIPTS="mode.sh vpn.sh ms365.sh a.sh ap.sh close-all-apps.sh sync_downloads.sh watch_downloads.sh drift.sh brewcheck.sh histsync.sh upgrade.sh ldap-restore.sh fav-resolve.sh repos-sync.sh docs-serve.sh"
+    BIN_SCRIPTS="mode.sh vpn.sh ms365.sh a.sh ap.sh close-all-apps.sh sync_downloads.sh watch_downloads.sh drift.sh brewcheck.sh histsync.sh upgrade.sh ldap-restore.sh fav-resolve.sh repos-sync.sh docs-serve.sh docs-push.sh"
     [ "$MAC_ROLE" = "privat" ] && BIN_SCRIPTS="$BIN_SCRIPTS ms365sync-run.sh sync_calendars.py"
     for script in $BIN_SCRIPTS; do
         if [ -f "$HOME/bin/$script" ]; then
@@ -373,6 +373,20 @@ if [ -n "$GITDOC_PKG" ]; then
             ok "  GitDoc-Einstellung $key bekannt"
         else
             fail "  GitDoc-Einstellung $key existiert nicht in der installierten Version (Vorlage vscode/workspace/mkdocs.settings.json anpassen!)"
+        fi
+    done
+    # Kein Auto-Push/-Pull: die Vorlage setzt gitdoc.autoPush und gitdoc.autoPull auf "off". Der Wert muss in dieser
+    # GitDoc-Version erlaubt sein, sonst pusht GitDoc still weiter (hunderte Test-Commits auf dem Server).
+    # Gepusht wird mit dpush.
+    for key in autoPush autoPull; do
+        if grep -q "\"gitdoc.$key\": \"off\"" "$HOME/mac-setup/vscode/workspace/mkdocs.settings.json" 2>/dev/null; then
+            if python3 -c "import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if 'off' in d['contributes']['configuration']['properties']['gitdoc.'+sys.argv[2]].get('enum',[]) else 1)" "$GITDOC_PKG" "$key" 2>/dev/null; then
+                ok "  GitDoc: gitdoc.$key=off (Push nur mit dpush)"
+            else
+                fail "  GitDoc: Wert 'off' fuer gitdoc.$key wird von der installierten Version nicht erkannt (Vorlage anpassen!)"
+            fi
+        else
+            warn "  GitDoc: Vorlage setzt gitdoc.$key nicht auf off"
         fi
     done
 else
