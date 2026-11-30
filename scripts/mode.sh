@@ -97,7 +97,7 @@ arbeit|u)
     start_app "Windows App" min
     start_app "LRZ Sync+Share" 
     start_app "Firefox"
-    start_app "Ghostty" 
+    start_app "/Applications/Ghostty.app/Contents/MacOS/ghostty" min
 
     # Claude Desktop: in jedem Mode, minimiert gestartet. Nur wenn sie noch nicht laeuft,
     # damit eine geoeffnete App beim Moduswechsel nicht minimiert wird.
@@ -151,6 +151,7 @@ alles|a)
     start_app "LRZ Sync+Share"
     start_app "Microsoft Edge" min
     start_app "Vivaldi" min
+    start_app "/Applications/Ghostty.app/Contents/MacOS/ghostty" min
 
     # Claude Desktop: in jedem Mode, minimiert gestartet. Nur wenn sie noch nicht laeuft,
     # damit eine geoeffnete App beim Moduswechsel nicht minimiert wird.
