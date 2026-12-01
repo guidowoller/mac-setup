@@ -363,6 +363,13 @@ else
     warn "Repo-Liste fehlt: $REPOS_LIST (iCloud-Sync? Vorlage: config/repos.example.txt)"
 fi
 
+H_RULES_FILE="$HOME/Library/Mobile Documents/com~apple~CloudDocs/bootstrap/h-rules.txt"
+if [ -f "$H_RULES_FILE" ]; then
+    ok "Regeldatei fuer h vorhanden (iCloud: h-rules.txt)"
+else
+    warn "Regeldatei fuer h fehlt: $H_RULES_FILE (nur noetig fuer Hosts mit Subdomain; Vorlage: config/h-rules.example.txt)"
+fi
+
 GITDOC_PKG=$(ls -d "$HOME"/.vscode/extensions/vsls-contrib.gitdoc-*/package.json 2>/dev/null | tail -1)
 if [ -n "$GITDOC_PKG" ]; then
     ok "VS Code: GitDoc installiert"

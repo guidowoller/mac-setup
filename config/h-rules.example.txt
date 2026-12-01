@@ -1,0 +1,9 @@
+# Vorlage fuer iCloud Drive/bootstrap/h-rules.txt (die echte Datei liegt NICHT im Repo)
+# Regeln fuer `h <name>` (dotfiles/remote.zsh): ergaenzen bei passenden Namen automatisch eine Subdomain.
+# Format je Zeile:  muster|suffix
+#   muster  Name des Hosts; # steht fuer genau eine Ziffer, sonst Shell-Muster (*, ?, [a-c])
+#   suffix  wird angehaengt (der Punkt am Anfang ist optional)
+# Die erste passende Zeile gilt. Namen mit Punkt (h web01.lab) werden nie veraendert.
+# Beispiele (erfundene Namen):
+#web###|.lab
+#db##|lab
