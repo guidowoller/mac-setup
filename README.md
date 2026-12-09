@@ -74,8 +74,9 @@ The role is stored in `~/.mac-role` (`uni` or `privat`) and controls:
 
 - which 1Password WireGuard items are used
 - which LaunchAgents are installed: the downloads watcher on every Mac, the
-  calendar sync (`com.guido.ms365sync`) only on the private Mac, so that only
-  one machine writes to the shared iCloud calendar
+  calendar sync (`com.guido.ms365sync`) and the Planner sync
+  (`com.guido.plannersync`) only on the private Mac, so that only one machine
+  writes to the shared iCloud calendar and reminders
 
 ---
 
@@ -86,6 +87,7 @@ The role is stored in `~/.mac-role` (`uni` or `privat`) and controls:
 | `mode arbeit\|freizeit\|alles\|ich\|status` | Focus mode, wallpaper, running apps, VPN state |
 | `vpn start\|stop\|status` | WireGuard tunnels |
 | `ms365.sh run\|check` | calendar sync (private Mac only) |
+| `planner_sync.py login\|test\|sync` | Planner → Reminders (private Mac only, run with `uv run --script`) |
 | `drift` | differences between this Mac and GitHub |
 | `brewcheck [--add]` | compare installed packages with the `Brewfile` |
 | `histsync status` | shell history sync via iCloud |
@@ -98,6 +100,18 @@ The role is stored in `~/.mac-role` (`uni` or `privat`) and controls:
 `sync_calendars.py` (run via `uv`) mirrors the BDV and DDV calendars into the
 iCloud calendar "Guido". `ms365sync-run.sh` wraps it for launchd and writes a
 status line for `ms365.sh check`.
+
+### Planner → Reminders (private Mac only)
+
+`planner_sync.py` (run via `uv`, hourly via launchd `com.guido.plannersync`)
+mirrors the Microsoft Planner tasks assigned to me in the BDV and DDV tenants
+into Apple Reminders (lists configured in `~/.config/planner-sync/config.json`,
+default "Planner BDV" / "Planner DDV"). It uses Microsoft Graph with a one-time
+sign-in per tenant (`planner_sync.py login BDV --browser`); config and token
+cache live in `~/.config/planner-sync/`, not in the repo. With
+`"zwei_wege": true` a reminder ticked off in Reminders is set to done in Planner.
+Log: `~/Library/Logs/plannersync.out.log`. Tags cannot be set via the public
+EventKit API; smart lists can filter by list instead.
 
 ### Downloads watcher
 

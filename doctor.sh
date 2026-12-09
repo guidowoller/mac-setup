@@ -123,7 +123,7 @@ fi
 if [ -d "$HOME/bin" ]; then
     ok "~/bin exists"
     BIN_SCRIPTS="mode.sh vpn.sh ms365.sh a.sh ap.sh close-all-apps.sh sync_downloads.sh watch_downloads.sh drift.sh brewcheck.sh histsync.sh upgrade.sh ldap-restore.sh fav-resolve.sh repos-sync.sh docs-serve.sh docs-push.sh"
-    [ "$MAC_ROLE" = "privat" ] && BIN_SCRIPTS="$BIN_SCRIPTS ms365sync-run.sh sync_calendars.py"
+    [ "$MAC_ROLE" = "privat" ] && BIN_SCRIPTS="$BIN_SCRIPTS ms365sync-run.sh sync_calendars.py plannersync-run.sh planner_sync.py"
     for script in $BIN_SCRIPTS; do
         if [ -f "$HOME/bin/$script" ]; then
             ok "  ~/bin/$script"
@@ -455,6 +455,33 @@ if [ "$MAC_ROLE" = "privat" ]; then
     fi
 elif [ -f "$HOME/Library/LaunchAgents/com.guido.ms365sync.plist" ]; then
     fail "ms365sync agent is installed on a non-private Mac (should only run on the private one)"
+fi
+
+# Planner-Sync (Planner -> Erinnerungen): nur auf dem privaten Mac
+if [ "$MAC_ROLE" = "privat" ]; then
+    check_agent com.guido.plannersync
+
+    if [ -f "$HOME/.config/planner-sync/config.json" ]; then
+        ok "planner-sync config present"
+    else
+        warn "planner-sync config missing (run: uv run --script ~/bin/planner_sync.py test)"
+    fi
+
+    LOG_OUT="$HOME/Library/Logs/plannersync.out.log"
+    if [ -f "$LOG_OUT" ]; then
+        LAST=$(grep "plannersync:" "$LOG_OUT" 2>/dev/null | tail -n1)
+        if [ -z "$LAST" ]; then
+            warn "plannersync log exists but no runs recorded yet"
+        elif echo "$LAST" | grep -q "plannersync: OK"; then
+            ok "plannersync last run: $(echo "$LAST" | awk '{print $1}')"
+        else
+            fail "plannersync last run failed: $LAST"
+        fi
+    else
+        warn "plannersync has never run (no log file)"
+    fi
+elif [ -f "$HOME/Library/LaunchAgents/com.guido.plannersync.plist" ]; then
+    fail "plannersync agent is installed on a non-private Mac (should only run on the private one)"
 fi
 
 # ----------------------------

@@ -167,12 +167,13 @@ cp "$REPO/1password/agent.toml" "$OP_DIR/agent.toml" 2>/dev/null || true
 # LaunchAgents (launchagents/*.plist)
 # ----------------------------
 # Jede Plist im Repo wird installiert, ausser sie ist fuer diese Rolle nicht
-# vorgesehen. ms365sync (Kalender-Sync) laeuft bewusst nur auf dem privaten Mac,
-# damit nicht mehrere Macs gleichzeitig in denselben iCloud-Kalender schreiben.
+# vorgesehen. ms365sync (Kalender-Sync) und plannersync (Planner -> Erinnerungen)
+# laufen bewusst nur auf dem privaten Mac, damit nicht mehrere Macs gleichzeitig
+# in denselben iCloud-Kalender bzw. dieselben Erinnerungen schreiben.
 
 agent_wanted() {
     case "$1" in
-        com.guido.ms365sync) [ "$MAC_ROLE" = "privat" ] ;;
+        com.guido.ms365sync|com.guido.plannersync) [ "$MAC_ROLE" = "privat" ] ;;
         *) return 0 ;;
     esac
 }
@@ -736,6 +737,12 @@ if [ "$MAC_ROLE" = "privat" ]; then
 echo ""
 echo "2) Calendar sync: run once in a terminal to grant calendar access:"
 echo "   uv run --script ~/bin/sync_calendars.py --dry-run"
+echo ""
+echo "3) Planner sync (Planner -> Reminders): sign in once per tenant, then"
+echo "   run once in a terminal to grant Reminders access:"
+echo "   uv run --script ~/bin/planner_sync.py login BDV --browser"
+echo "   uv run --script ~/bin/planner_sync.py login DDV --browser"
+echo "   uv run --script ~/bin/planner_sync.py sync --dry-run"
 fi
 echo "--------------------------------------------------"
 echo ""

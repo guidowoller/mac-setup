@@ -2,5 +2,7 @@
     "git.autofetch": true,
     "workbench.startupEditor": "none",
     "update.showReleaseNotes": false,
-    "explorer.compactFolders": false
+    "explorer.compactFolders": false,
+    "workbench.colorTheme": "Gruvbox Dark Hard",
+    "workbench.editor.restoreEditors": false
 }

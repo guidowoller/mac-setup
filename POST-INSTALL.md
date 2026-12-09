@@ -106,6 +106,15 @@ First check the warnings `setup.sh` listed at the end; fix them and rerun
       ms365.sh run
       ms365.sh check
 
+- [ ] Private Mac only: Planner → Reminders
+      (create lists "Planner BDV" / "Planner DDV" in iCloud Reminders first)
+
+      uv run --script ~/bin/planner_sync.py test        # creates config template
+      uv run --script ~/bin/planner_sync.py login BDV --browser
+      uv run --script ~/bin/planner_sync.py login DDV --browser
+      uv run --script ~/bin/planner_sync.py sync --dry-run
+      tail ~/Library/Logs/plannersync.out.log
+
 - [ ] Repo state
 
       drift
