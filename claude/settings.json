@@ -1,116 +1,125 @@
 {
-  "hooks" : {
-    "Notification" : [
+  "hooks": {
+    "Notification": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "PermissionRequest" : [
+    "PermissionRequest": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "PostToolUse" : [
+    "PostToolUse": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "PreToolUse" : [
+    "PreToolUse": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "SessionEnd" : [
+    "SessionEnd": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "SessionStart" : [
+    "SessionStart": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
     ],
-    "Stop" : [
+    "Stop": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "StopFailure" : [
+    "StopFailure": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "SubagentStop" : [
+    "SubagentStop": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ],
-    "UserPromptSubmit" : [
+    "UserPromptSubmit": [
       {
-        "hooks" : [
+        "hooks": [
           {
-            "command" : "\/Users\/guido\/.config\/iterm2\/cc-status",
-            "type" : "command"
+            "command": "\/Users\/guido\/.config\/iterm2\/cc-status",
+            "type": "command"
           }
         ]
       }
     ]
   },
-  "model" : "sonnet",
-  "permissions" : {
-    "ask" : [
+  "model": "sonnet",
+  "permissions": {
+    "ask": [
       "Bash(git push *)",
       "Bash(rm *)",
       "Bash(sudo *)",
       "Bash(git reset --hard *)",
       "Bash(git filter-repo *)"
     ],
-    "deny" : [
+    "deny": [
       "Bash(op read *)",
       "Bash(op item get *)",
       "Bash(op item list *)",
@@ -121,5 +130,5 @@
       "Read(\/opt\/homebrew\/etc\/wireguard\/**)"
     ]
   },
-  "theme" : "auto"
+  "theme": "auto"
 }
