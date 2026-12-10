@@ -294,6 +294,11 @@ in `~/git`, `c <name>` opens directly (a name prefix is enough), `c list` shows 
 `g` (function `repocd`, same file) uses the same list but changes into the repo directory (`cd`)
 instead of opening VS Code: `g` shows the fzf menu, `g <name>` jumps directly (a name prefix is enough).
 
+`p` (function `proj`, `dotfiles/projects.zsh`, loaded in iTerm) changes into a folder inside the
+projects directory: `p` shows an fzf menu of its subfolders, `p <name>` jumps directly (name, prefix or
+unique part of the name), `p list` lists them, `p .` goes to the projects directory itself. The projects
+directory is `$PROJ_DIR`, otherwise the `projekte` entry of the favorites list, otherwise `~/Documents/Projekte`.
+
 Repos with type `mkdocs` get the template from `vscode/workspace/` as `.vscode/settings.json`
 and `.vscode/tasks.json` — **local only** (`.vscode/` is added to `.git/info/exclude`, the team
 repo stays untouched; a tracked `.vscode/settings.json` in the repo is never overwritten):
