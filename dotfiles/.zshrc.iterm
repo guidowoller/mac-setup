@@ -124,6 +124,9 @@ alias brewcheck="$HOME/bin/brewcheck.sh"
 # Repo-Menue (repo / c): Repo aus ~/git in VS Code oeffnen, siehe dotfiles/repos.zsh
 [ -f "$HOME/mac-setup/dotfiles/repos.zsh" ] && source "$HOME/mac-setup/dotfiles/repos.zsh"
 
+# Projekte (proj / p): in einen Ordner im Projekte-Verzeichnis wechseln, siehe dotfiles/projects.zsh
+[ -f "$HOME/mac-setup/dotfiles/projects.zsh" ] && source "$HOME/mac-setup/dotfiles/projects.zsh"
+
 # nvim for vi
 alias vi="nvim"
 
