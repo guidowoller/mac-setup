@@ -325,6 +325,34 @@ if ! op read "op://University/Mac-Setup Uni/uni/ldap_host" >/dev/null 2>&1; then
 fi
 
 # ----------------------------
+# GitLab-Sync: Token aus 1Password in den Schluesselbund (nur privater Mac)
+# ----------------------------
+# gitlab_sync.py liest das Token bei jedem (stuendlichen) Lauf aus dem
+# Schluesselbund (Dienst "gitlab-sync"), nicht aus 1Password - sonst wuerde
+# launchd bei gesperrtem 1Password jedes Mal eine Entsperrung verlangen.
+# Der Schluesselbund-Eintrag ist lokal und ueberlebt keine Neuinstallation,
+# deshalb wird er hier einmalig aus 1Password angelegt, falls er fehlt.
+# Ein vorhandener Eintrag wird nicht ueberschrieben (neues Token: Eintrag mit
+# `security delete-generic-password -s gitlab-sync` loeschen, setup erneut).
+# Hinweis: `security ... -w <wert>` uebergibt das Token kurz als Argument
+# (fuer andere Prozesse desselben Macs in der Prozessliste sichtbar).
+
+if [ "$MAC_ROLE" = "privat" ]; then
+    if security find-generic-password -s gitlab-sync >/dev/null 2>&1; then
+        echo "GitLab token already in keychain."
+    elif GL_TOKEN=$(op_field "FIM woller" "gitlab-sync"); then
+        if security add-generic-password -U -s gitlab-sync -a "$USER" -w "$GL_TOKEN" >/dev/null 2>&1; then
+            echo "GitLab token copied from 1Password to keychain."
+        else
+            warn_setup "GitLab token could not be stored in the keychain - run: security add-generic-password -U -s gitlab-sync -a \"\$USER\" -w"
+        fi
+        unset GL_TOKEN
+    else
+        warn_setup "GitLab token not found in 1Password (item 'FIM woller', field 'gitlab-sync') - GitLab sync fails until: security add-generic-password -U -s gitlab-sync -a \"\$USER\" -w"
+    fi
+fi
+
+# ----------------------------
 # ssh config
 # ----------------------------
 
@@ -745,10 +773,9 @@ echo "   uv run --script ~/bin/planner_sync.py login BDV --browser"
 echo "   uv run --script ~/bin/planner_sync.py login DDV --browser"
 echo "   uv run --script ~/bin/planner_sync.py sync --dry-run"
 echo ""
-echo "4) GitLab sync (issues/to-dos -> Reminders): token into the keychain"
-echo "   (fine-grained token, tab User: Work Item Read, Todo Read+Update),"
-echo "   set gitlab_url in ~/.config/gitlab-sync/config.json, then:"
-echo "   security add-generic-password -U -s gitlab-sync -a \"\$USER\" -w"
+echo "4) GitLab sync (issues/to-dos -> Reminders): the token is copied from"
+echo "   1Password (item 'FIM woller', field 'gitlab-sync') to the keychain above."
+echo "   Set gitlab_url in ~/.config/gitlab-sync/config.json, then:"
 echo "   uv run --script ~/bin/gitlab_sync.py test"
 echo "   uv run --script ~/bin/gitlab_sync.py sync --dry-run"
 fi
