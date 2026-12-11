@@ -5,7 +5,7 @@ Sprache: Deutsch. Bei Unsicherheit klar sagen, nichts erfinden (keine Fakten, Qu
 
 ## Rollen
 - Pro Mac eine Rolle in `~/.mac-role`: `privat` oder `uni`.
-- `privat`: u. a. ms365-Kalendersync und Planner-Sync (Planner → Erinnerungen, `planner_sync.py`). `uni`: Uni-Infrastruktur (SSH-Aliase, LDAP, WireGuard).
+- `privat`: u. a. ms365-Kalendersync, Planner-Sync (Planner → Erinnerungen, `planner_sync.py`) und GitLab-Sync (Issues/To-Dos → Erinnerungen, `gitlab_sync.py`; vorerst nur privat, später evtl. beide Macs). `uni`: Uni-Infrastruktur (SSH-Aliase, LDAP, WireGuard).
 - Rollenabhängiges Verhalten gehört in `setup.sh`, nicht in getrennte Skripte.
 
 ## Harte Regeln (Repo ist öffentlich)

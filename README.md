@@ -74,9 +74,10 @@ The role is stored in `~/.mac-role` (`uni` or `privat`) and controls:
 
 - which 1Password WireGuard items are used
 - which LaunchAgents are installed: the downloads watcher on every Mac, the
-  calendar sync (`com.guido.ms365sync`) and the Planner sync
-  (`com.guido.plannersync`) only on the private Mac, so that only one machine
-  writes to the shared iCloud calendar and reminders
+  calendar sync (`com.guido.ms365sync`), the Planner sync
+  (`com.guido.plannersync`) and the GitLab sync (`com.guido.gitlabsync`) only
+  on the private Mac, so that only one machine writes to the shared iCloud
+  calendar and reminders
 
 ---
 
@@ -88,6 +89,7 @@ The role is stored in `~/.mac-role` (`uni` or `privat`) and controls:
 | `vpn start\|stop\|status` | WireGuard tunnels |
 | `ms365.sh run\|check` | calendar sync (private Mac only) |
 | `planner_sync.py login\|test\|sync` | Planner → Reminders (private Mac only, run with `uv run --script`) |
+| `gitlab_sync.py test\|sync` | GitLab issues/to-dos → Reminders (private Mac only, run with `uv run --script`) |
 | `drift` | differences between this Mac and GitHub |
 | `brewcheck [--add]` | compare installed packages with the `Brewfile` |
 | `histsync status` | shell history sync via iCloud |
@@ -112,6 +114,18 @@ cache live in `~/.config/planner-sync/`, not in the repo. With
 `"zwei_wege": true` a reminder ticked off in Reminders is set to done in Planner.
 Log: `~/Library/Logs/plannersync.out.log`. Tags cannot be set via the public
 EventKit API; smart lists can filter by list instead.
+
+### GitLab → Reminders (private Mac only, for now)
+
+`gitlab_sync.py` (run via `uv`, hourly via launchd `com.guido.gitlabsync`)
+mirrors open issues assigned to me (list "Uni Issues") and pending to-dos
+(list "Uni ToDos") from the GitLab instance configured in
+`~/.config/gitlab-sync/config.json` (the URL is not stored in the repo). The
+token is a fine-grained personal access token (tab *User*: Work Item Read,
+Todo Read + Update) stored in the login keychain (service `gitlab-sync`).
+Items closed or done in GitLab are ticked off, never deleted. With
+`"zwei_wege": true` a to-do ticked off in Reminders is marked done in GitLab;
+issues are never changed in GitLab. Log: `~/Library/Logs/gitlabsync.out.log`.
 
 ### Downloads watcher
 
