@@ -119,6 +119,7 @@ First check the warnings `setup.sh` listed at the end; fix them and rerun
       (create lists "Uni Issues" / "Uni ToDos" in iCloud Reminders first;
       token: fine-grained, tab User: Work Item Read, Todo Read + Update)
 
+      # token comes from 1Password via setup.sh; only if that failed:
       security add-generic-password -U -s gitlab-sync -a "$USER" -w
       uv run --script ~/bin/gitlab_sync.py test        # creates config template, set gitlab_url
       uv run --script ~/bin/gitlab_sync.py sync --dry-run

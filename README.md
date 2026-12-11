@@ -122,7 +122,9 @@ mirrors open issues assigned to me (list "Uni Issues") and pending to-dos
 (list "Uni ToDos") from the GitLab instance configured in
 `~/.config/gitlab-sync/config.json` (the URL is not stored in the repo). The
 token is a fine-grained personal access token (tab *User*: Work Item Read,
-Todo Read + Update) stored in the login keychain (service `gitlab-sync`).
+Todo Read + Update) stored in the login keychain (service `gitlab-sync`);
+`setup.sh` copies it there from 1Password (item "FIM woller", field
+`gitlab-sync`) if the keychain entry is missing.
 Items closed or done in GitLab are ticked off, never deleted. With
 `"zwei_wege": true` a to-do ticked off in Reminders is marked done in GitLab;
 issues are never changed in GitLab. Log: `~/Library/Logs/gitlabsync.out.log`.
