@@ -115,6 +115,15 @@ First check the warnings `setup.sh` listed at the end; fix them and rerun
       uv run --script ~/bin/planner_sync.py sync --dry-run
       tail ~/Library/Logs/plannersync.out.log
 
+- [ ] Private Mac only: GitLab → Reminders
+      (create lists "Uni Issues" / "Uni ToDos" in iCloud Reminders first;
+      token: fine-grained, tab User: Work Item Read, Todo Read + Update)
+
+      security add-generic-password -U -s gitlab-sync -a "$USER" -w
+      uv run --script ~/bin/gitlab_sync.py test        # creates config template, set gitlab_url
+      uv run --script ~/bin/gitlab_sync.py sync --dry-run
+      tail ~/Library/Logs/gitlabsync.out.log
+
 - [ ] Repo state
 
       drift

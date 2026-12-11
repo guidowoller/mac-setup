@@ -167,13 +167,14 @@ cp "$REPO/1password/agent.toml" "$OP_DIR/agent.toml" 2>/dev/null || true
 # LaunchAgents (launchagents/*.plist)
 # ----------------------------
 # Jede Plist im Repo wird installiert, ausser sie ist fuer diese Rolle nicht
-# vorgesehen. ms365sync (Kalender-Sync) und plannersync (Planner -> Erinnerungen)
-# laufen bewusst nur auf dem privaten Mac, damit nicht mehrere Macs gleichzeitig
-# in denselben iCloud-Kalender bzw. dieselben Erinnerungen schreiben.
+# vorgesehen. ms365sync (Kalender-Sync), plannersync (Planner -> Erinnerungen)
+# und gitlabsync (Uni-GitLab -> Erinnerungen) laufen bewusst nur auf dem privaten
+# Mac, damit nicht mehrere Macs gleichzeitig in denselben iCloud-Kalender bzw.
+# dieselben Erinnerungen schreiben.
 
 agent_wanted() {
     case "$1" in
-        com.guido.ms365sync|com.guido.plannersync) [ "$MAC_ROLE" = "privat" ] ;;
+        com.guido.ms365sync|com.guido.plannersync|com.guido.gitlabsync) [ "$MAC_ROLE" = "privat" ] ;;
         *) return 0 ;;
     esac
 }
@@ -743,6 +744,13 @@ echo "   run once in a terminal to grant Reminders access:"
 echo "   uv run --script ~/bin/planner_sync.py login BDV --browser"
 echo "   uv run --script ~/bin/planner_sync.py login DDV --browser"
 echo "   uv run --script ~/bin/planner_sync.py sync --dry-run"
+echo ""
+echo "4) GitLab sync (issues/to-dos -> Reminders): token into the keychain"
+echo "   (fine-grained token, tab User: Work Item Read, Todo Read+Update),"
+echo "   set gitlab_url in ~/.config/gitlab-sync/config.json, then:"
+echo "   security add-generic-password -U -s gitlab-sync -a \"\$USER\" -w"
+echo "   uv run --script ~/bin/gitlab_sync.py test"
+echo "   uv run --script ~/bin/gitlab_sync.py sync --dry-run"
 fi
 echo "--------------------------------------------------"
 echo ""

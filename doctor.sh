@@ -123,7 +123,7 @@ fi
 if [ -d "$HOME/bin" ]; then
     ok "~/bin exists"
     BIN_SCRIPTS="mode.sh vpn.sh ms365.sh a.sh ap.sh close-all-apps.sh sync_downloads.sh watch_downloads.sh drift.sh brewcheck.sh histsync.sh upgrade.sh ldap-restore.sh fav-resolve.sh repos-sync.sh docs-serve.sh docs-push.sh"
-    [ "$MAC_ROLE" = "privat" ] && BIN_SCRIPTS="$BIN_SCRIPTS ms365sync-run.sh sync_calendars.py plannersync-run.sh planner_sync.py"
+    [ "$MAC_ROLE" = "privat" ] && BIN_SCRIPTS="$BIN_SCRIPTS ms365sync-run.sh sync_calendars.py plannersync-run.sh planner_sync.py gitlabsync-run.sh gitlab_sync.py"
     for script in $BIN_SCRIPTS; do
         if [ -f "$HOME/bin/$script" ]; then
             ok "  ~/bin/$script"
@@ -482,6 +482,38 @@ if [ "$MAC_ROLE" = "privat" ]; then
     fi
 elif [ -f "$HOME/Library/LaunchAgents/com.guido.plannersync.plist" ]; then
     fail "plannersync agent is installed on a non-private Mac (should only run on the private one)"
+fi
+
+# GitLab-Sync (Uni-GitLab -> Erinnerungen): vorerst nur auf dem privaten Mac
+if [ "$MAC_ROLE" = "privat" ]; then
+    check_agent com.guido.gitlabsync
+
+    if [ -f "$HOME/.config/gitlab-sync/config.json" ]; then
+        ok "gitlab-sync config present"
+    else
+        warn "gitlab-sync config missing (run: uv run --script ~/bin/gitlab_sync.py test)"
+    fi
+    if security find-generic-password -s gitlab-sync >/dev/null 2>&1; then
+        ok "gitlab-sync token in keychain"
+    else
+        warn "gitlab-sync token missing in keychain (security add-generic-password -U -s gitlab-sync -a \"\$USER\" -w)"
+    fi
+
+    LOG_OUT="$HOME/Library/Logs/gitlabsync.out.log"
+    if [ -f "$LOG_OUT" ]; then
+        LAST=$(grep "gitlabsync:" "$LOG_OUT" 2>/dev/null | tail -n1)
+        if [ -z "$LAST" ]; then
+            warn "gitlabsync log exists but no runs recorded yet"
+        elif echo "$LAST" | grep -q "gitlabsync: OK"; then
+            ok "gitlabsync last run: $(echo "$LAST" | awk '{print $1}')"
+        else
+            fail "gitlabsync last run failed: $LAST"
+        fi
+    else
+        warn "gitlabsync has never run (no log file)"
+    fi
+elif [ -f "$HOME/Library/LaunchAgents/com.guido.gitlabsync.plist" ]; then
+    fail "gitlabsync agent is installed on a non-private Mac (should only run on the private one for now)"
 fi
 
 # ----------------------------
