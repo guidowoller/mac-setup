@@ -34,12 +34,7 @@ start_wg() {
 
     echo "Starting $1 ..."
     local out rc iface
-    # nohup: wg-quick laesst wireguard-go und einen Route-Monitor im Hintergrund
-    # laufen, die an der Terminal-Session haengen. Ohne nohup beendet das SIGHUP
-    # beim Schliessen der Shell den Tunnel bzw. loescht dessen Routen. nohup steht
-    # vor sudo, damit die sudoers-Regel (nur wg-quick/wg ohne Passwort) greift;
-    # sudo reicht das ignorierte SIGHUP an wg-quick weiter.
-    out="$(nohup sudo wg-quick up "$1" 2>&1)"
+    out="$(sudo wg-quick up "$1" 2>&1)"
     rc=$?
     echo "$out"
 
