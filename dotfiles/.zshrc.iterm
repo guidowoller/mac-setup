@@ -140,6 +140,11 @@ alias mi="mode i"
 alias mu="mode u"
 alias mf="mode f"
 alias ma="mode a"
+# nur Wallpaper setzen (ohne Fokus/Apps/VPN)
+alias wi="mode w i"
+alias wu="mode w u"
+alias wf="mode w f"
+alias wa="mode w a"
 
 # ----------------------------
 # History

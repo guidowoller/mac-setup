@@ -186,6 +186,21 @@ ich|i)
     ;;
 
 # ----------------------------
+# Nur das Wallpaper setzen (ohne Fokus, Apps, VPN, State)
+wallpaper|w)
+    case "$2" in
+        arbeit|u)       set_wallpaper "$WALLPAPER_DIR/wallpaper-arbeit.jpg" ;;
+        freizeit|f|d)   set_wallpaper "$WALLPAPER_DIR/wallpaper-freizeit.jpg" ;;
+        alles|a)        set_wallpaper "$WALLPAPER_DIR/wallpaper-alles-erlaubt.jpg" ;;
+        ich|i)          set_wallpaper "$WALLPAPER_DIR/wallpaper-zeit-fuer-mich.jpg" ;;
+        *)
+            echo "Usage: mode wallpaper {arbeit(u)|freizeit(f|d)|alles(a)|ich(i)}"
+            exit 1
+            ;;
+    esac
+    ;;
+
+# ----------------------------
 
 status|s)
     echo "Mode status:"
@@ -213,7 +228,7 @@ status|s)
     ;;
 
 *)
-	echo "Usage: mode {arbeit(u)|freizeit(f|d)|alles(a)|ich(i)|status(s)}"
+	echo "Usage: mode {arbeit(u)|freizeit(f|d)|alles(a)|ich(i)|wallpaper(w) <mode>|status(s)}"
     exit 1
     ;;
 

@@ -85,7 +85,8 @@ The role is stored in `~/.mac-role` (`uni` or `privat`) and controls:
 
 | Command | Purpose |
 | --- | --- |
-| `mode arbeit\|freizeit\|alles\|ich\|status` | Focus mode, wallpaper, running apps, VPN state |
+| `mode arbeit\|freizeit\|alles\|ich\|status` | Focus mode, wallpaper, running apps, VPN state (aliases `mu`, `mf`, `ma`, `mi`) |
+| `mode wallpaper u\|f\|a\|i` | only set the wallpaper of a mode (aliases `wu`, `wf`, `wa`, `wi`) |
 | `vpn start\|stop\|status` | WireGuard tunnels |
 | `ms365.sh run\|check` | calendar sync (private Mac only) |
 | `planner_sync.py login\|test\|sync` | Planner → Reminders (private Mac only, run with `uv run --script`) |
